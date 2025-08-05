@@ -1,0 +1,56 @@
+<div class="admin-panel">
+    <h1>Admin Paneli</h1>
+    <div class="user-list">
+        <table>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Ad</th>
+                    <th>Soyad</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let user of users">
+                    <td>{{user.id}}</td>
+                    <td><input [(ngModel)]="user.name" /> </td>
+                    <td><input [(ngModel)]="user.surname" /> </td>
+                    <td><input [(ngModel)]="user.email" /> </td>
+                    <td><select class="form-select" [(ngModel)]="user.role">
+                        <option value="Admin">Admin</option>
+                        <option value="User">User</option>
+
+                    </select></td>
+                    <td>
+                        <button class="btn btn-secondary"  (click)="updateUser(user)">Güncelle</button>
+                        <button class="btn btn-danger"  (click)="deleteUser(user.id)">Sil</button>
+                    </td>
+
+
+
+                </tr>
+            </tbody>
+        </table>
+
+
+        <h2>Yeni Kullanıcı Ekle</h2>
+        <form class="form-group" (ngSubmit)="addUser()">
+            <input [(ngModel)]="newUser.id" name="id" placeholder="ID" disabled />
+            <input [(ngModel)]="newUser.name" name="name" placeholder="İsim" required />
+            <input [(ngModel)]="newUser.surname" name="surname" placeholder="Soyisim" required />
+            <input [(ngModel)]="newUser.email" name="email" placeholder="Email" required />
+            <input [(ngModel)]="newUser.password" name="passwordHash" placeholder="Şifre" required />
+            <select name="role" [(ngModel)]="newUser.role" name="role" placeholder="Rol" required>
+                <option value="User">User</option>
+                <option value="Admin">Admin</option>
+            </select><br><br>
+            <button type="submit" class="btn btn-primary" > Ekle </button>
+        </form>
+
+
+
+
+    </div>
+    
+</div>

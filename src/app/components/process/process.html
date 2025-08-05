@@ -1,0 +1,53 @@
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Ilk Tarih</th>
+      <th scope="col">Son Tarih</th>
+      <th scope="col">Faiz Oranı</th>
+    </tr>
+  </thead>
+  <tbody>
+     <tr *ngFor="let process of processes">
+      <!-- <th scope="row">1</th> -->
+      <td>{{ process.id }}</td>
+      <td><input [(ngModel)]="process.ilkTarih"/></td>
+      <td><input [(ngModel)]="process.sonTarih"></td>
+      <td><input [(ngModel)]="process.faizOrani"></td>
+      <td><button class="btn btn-success" (click)="updateProcess(process)">Güncelle</button></td>
+      <td><button class="btn btn-danger" (click)="deleteProcess(process.id)">Sil</button></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Ekle</h2>
+<form (ngSubmit)="addProcess()" #processForm="ngForm">
+    <div class="form-group">
+        <input class="form-control" 
+               [(ngModel)]="newProcess.ilkTarih" 
+               name="ilkTarih" 
+               placeholder="Başlangıç Tarihi (GG.AA.YYYY)"
+               pattern="\d{2}\.\d{2}\.\d{4}"
+               required><br>
+        
+        <input class="form-control" 
+               [(ngModel)]="newProcess.sonTarih" 
+               name="sonTarih" 
+               placeholder="Bitiş Tarihi (GG.AA.YYYY)"
+               pattern="\d{2}\.\d{2}\.\d{4}"><br>
+        
+        <input class="form-control" 
+               [(ngModel)]="newProcess.faizOrani" 
+               name="faizOrani" 
+               placeholder="Faiz Oranı" 
+               required><br>
+        
+        <button class="btn btn-primary" 
+                type="submit" 
+                [disabled]="!processForm.form.valid">
+            Ekle
+        </button>
+    </div> 
+</form>
+
+

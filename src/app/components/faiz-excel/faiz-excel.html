@@ -1,0 +1,7 @@
+<div class="container mt-5">
+  <h2>📊 Faiz Hesaplama - Excel Yükle</h2>
+  <p>Faiz Hesaplayacagınız excel dosyasını assagıya yukleyiniz (.xls - xlsx)</p>
+  <input type="file" (change)="onFileSelected($event)" class="form-control my-3" accept=".xls,.xlsx" />
+  <button class="btn btn-success" (click)="onUpload()" [disabled]="!selectedFile">Yükle ve Hesapla</button>
+  
+</div>

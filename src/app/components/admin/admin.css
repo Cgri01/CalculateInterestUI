@@ -1,0 +1,113 @@
+.admin-panel {
+    font-family: Arial, sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.admin-panel h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.user-list {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.user-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.user-list th, .user-list td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.user-list th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
+
+.user-list tr:hover {
+    background-color: #f9f9f9;
+}
+
+.user-list input, .user-list select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.user-list select {
+    padding: 8px;
+}
+
+.user-list .btn {
+    padding: 8px 12px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.user-list .btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.user-list .btn-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+.user-list .btn-primary {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+}
+
+.user-list .form-group {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+.user-list .form-group input, 
+.user-list .form-group select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.user-list .form-group select {
+    padding: 10px;
+}
+
+.user-list h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Select elementi için özel stil */
+.user-list select.form-select {
+    padding-right: 25px; /* Ok için boşluk bırak */
+    appearance: none; /* Varsayılan oku kaldır */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 12px;
+}

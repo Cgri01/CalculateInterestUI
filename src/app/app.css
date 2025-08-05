@@ -1,0 +1,50 @@
+.navbar {
+  padding: 0.5rem 1rem;
+}
+
+.navbar-brand {
+  margin-right: 2rem;
+  font-weight: bold;
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; /* Öğeler arası boşluk */
+}
+
+.nav-link {
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+.nav-link:hover {
+  opacity: 0.8;
+}
+
+/* Çıkış butonu için özel stil
+.navbar-nav button.btn-dark {
+  margin-left: 1.5rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid #495057;
+} */
+
+/* Aktif link stilini iyileştirme */
+.router-link-active {
+  font-weight: 500;
+}
+
+.navbar-nav button.btn-dark {
+    margin-left: 50rem;
+}
+
+/* Küçük ekranlar için responsive ayar */
+@media (max-width: 768px) {
+  .navbar-nav {
+    gap: 1rem;
+  }
+  
+  .navbar-brand {
+    margin-right: 1rem;
+  }
+}

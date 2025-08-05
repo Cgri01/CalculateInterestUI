@@ -1,0 +1,23 @@
+.register-container {
+  width: 300px;
+  margin: 100px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  text-align: center;
+  background: #fff;
+}
+.register-container input,
+.register-container button {
+  width: 100%;
+  padding: 10px;
+  margin: 10px -10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+.register-container button {
+  background: #28a745;
+  color: white;
+  border: none;
+  cursor: pointer;
+}

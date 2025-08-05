@@ -1,0 +1,17 @@
+<div class="register-container"><h2>Register</h2>
+  <form (submit)="register()">
+    <!-- <input type="text" [(ngModel)]="user.id" name="id" placeholder="ID" required disabled/> -->
+    <br />
+    <input type="text" [(ngModel)]="user.name" name="name" placeholder="Name" required />
+    <br />
+    <input type="text" [(ngModel)]="user.surname" name="surname" placeholder="Surname" required />
+    <br />
+    <input type="email" [(ngModel)]="user.email" name="email" placeholder="Email" required />
+    <br />
+    <input type="password" [(ngModel)]="user.password" name="password" placeholder="Password" required />
+    <br />
+    <button type="submit">Kayıt Ol</button>
+
+  </form>
+  <p>Zaten Hesabınız var mı? <a routerLink="/login">Giriş Yap</a></p>
+</div>
