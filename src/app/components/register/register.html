@@ -1,17 +1,78 @@
-<div class="register-container"><h2>Register</h2>
-  <form (submit)="register()">
-    <!-- <input type="text" [(ngModel)]="user.id" name="id" placeholder="ID" required disabled/> -->
-    <br />
-    <input type="text" [(ngModel)]="user.name" name="name" placeholder="Name" required />
-    <br />
-    <input type="text" [(ngModel)]="user.surname" name="surname" placeholder="Surname" required />
-    <br />
-    <input type="email" [(ngModel)]="user.email" name="email" placeholder="Email" required />
-    <br />
-    <input type="password" [(ngModel)]="user.password" name="password" placeholder="Password" required />
-    <br />
-    <button type="submit">Kayıt Ol</button>
+<div class="continer mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
 
-  </form>
-  <p>Zaten Hesabınız var mı? <a routerLink="/login">Giriş Yap</a></p>
+      <!-- Process Bar -->
+       <div class="mb-4">
+        <div class="progress" style="height: 25px;">
+          <div 
+          class="progress-bar progress-bar-striped progress-bar-animated"
+          role="progressbar"
+          [style.width]="showVerificationStep ? '100%' : '50%' "
+          [ngClass]="showVerificationStep ? 'bg-sucess' : 'bg-primary'">  
+          {{ showVerificationStep ? 'Kayıt Bilgileri' : 'Email Doğrulama' }}
+          
+
+          </div>
+        </div>
+       </div>
+
+       <!-- Email Card -->
+        <div class="card shadow mb-3" *ngIf="!showVerificationStep">
+          <div class="card-body">
+            <h4 class="card-title mb-3">Email Doğrulama</h4>
+            <form [formGroup]="emailForm" (ngSubmit)="onRequestCode()">
+
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" formControlName="email" placeholder="email adresinizi giriniz">
+              </div>
+              <button type="submit" class="btn btn-outline-primary w-100">Doğrulama kodu gönder</button>
+            </form>
+          </div>
+        </div>
+
+
+       <!-- Register Card -->
+        <div class="card shadow" *ngIf="showVerificationStep">
+          <div class="card-body">
+            <h4 class="card-title mb-3"> Kayıt Bilgileri</h4>
+            <form [formGroup]="registerForm" (ngSubmit)="completeRegistration()">
+
+              <div class="mb-3">
+                <label Class="form-label">İsim</label>
+                <input type="text" class="form-control" formControlName = "name">
+              </div>
+
+              <div class="mb-3">
+                <label Class="form-label">Soyisim</label>
+                <input type="text" class="form-control" formControlName = "surname">
+              </div>
+
+              <div class="mb-3">
+                <label Class="form-label">Şifre</label>
+                <input type="password" class="form-control" formControlName = "password">
+              </div>
+
+              <div class="mb-3">
+                <label Class="form-label">Tekrar Şifre</label>
+                <input type="password" class="form-control" formControlName = "confirmPassword" placeholder="Şifrenizi tekrar giriniz">
+              </div>
+
+              <div class="mb-3">
+                <label Class="form-label">Doğrulama Kodu</label>
+                <input type="text" class="form-control" formControlName = "verificationCode" placeholder="Emailinize gelen doğrulama kodunu giriniz">
+              </div>
+
+              <button type="submit" class="btn btn-outline-primary w-100">Kaydı Tamamla</button>
+
+            </form>
+          </div>
+        </div>
+
+
+
+
+    </div>
+  </div>
 </div>

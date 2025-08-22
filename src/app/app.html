@@ -16,6 +16,10 @@
       <a *ngIf="authService.isAdmin" routerLink="/admin" class="nav-link"> Admin Paneli </a>
     </li>
 
+    <li class="nav-item">
+      <a *ngIf="authService.currentUserValue" routerLink="/update-password" class="nav-link">Şifre Değiştir</a>
+    </li>
+
     <button *ngIf="authService.currentUserValue" class="btn btn-dark" (click)="logout()">Çıkış Yap</button> <!-- *ngIf="authService.currentUserValue" sadece kullanıcı varsa (giriş yapılmışsa) göster -->
 
   </ul>

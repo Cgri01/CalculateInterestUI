@@ -77,9 +77,29 @@ export class AuthService {
     }
   }
 
-  register(data : any) {
-    return this.http.post<any>(`${this.baseUrl}/register` , data);
+  //Request verification
+  requestVerification(email:string){
+    return this.http.post<any>(`${this.baseUrl}/request-verification` , {email});
+  }
 
+  //Register with verification code
+  registerWithVerification(userData: any , verificationCode: string) {
+    const payload = {
+      ...userData,
+      verificationCode
+    };
+    return this.http.post<any>(`${this.baseUrl}/register` , payload);
+
+
+  }
+
+  // register(data : any) {
+  //   return this.http.post<any>(`${this.baseUrl}/register` , data);
+
+  // }
+
+  updatePassword(data : any) {
+    return this.http.put<any>(`${this.baseUrl}/updatePassword`, data);
   }
 
   getAllUsers(): Observable<any> {

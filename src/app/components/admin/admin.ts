@@ -16,7 +16,8 @@ export class Admin {
     surname: '',
     email: '',
     password: '',
-    role : ""
+    role : "",
+    emailVerified: false
   };
 
   constructor(private authService: AuthService , private router : Router) {}

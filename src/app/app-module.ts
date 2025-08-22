@@ -15,6 +15,7 @@ import {HTTP_INTERCEPTORS} from '@angular/common/http';
 import { AuthInterceptor } from './interceptors/auth-interceptor';
 import { Register } from './components/register/register';
 import { Admin } from './components/admin/admin';
+import { UpdatePassword } from './components/update-password/update-password';
 
 
 @NgModule({
@@ -26,6 +27,7 @@ import { Admin } from './components/admin/admin';
     Navbar,
     Register,
     Admin,
+    UpdatePassword,
   ],
   imports: [
     BrowserModule,

@@ -9,6 +9,7 @@
                     <th>Soyad</th>
                     <th>Email</th>
                     <th>Rol</th>
+                    <th>Doğrulnamış mı? </th>
                 </tr>
             </thead>
             <tbody>
@@ -23,34 +24,44 @@
 
                     </select></td>
                     <td>
-                        <button class="btn btn-secondary"  (click)="updateUser(user)">Güncelle</button>
-                        <button class="btn btn-danger"  (click)="deleteUser(user.id)">Sil</button>
+                        <input [ngModel]="user.emailVerified ? 'Doğrulanmış' : 'Doğrulanmamış'" disabled />
+                    </td>
+                    <td>
+                        <button class="btn btn-outline-secondary"  (click)="updateUser(user)">Güncelle</button>
+                        <button class="btn btn-outline-danger"  (click)="deleteUser(user.id)">Sil</button>
                     </td>
 
 
 
-                </tr>
+                </tr>   
             </tbody>
         </table>
 
+        <button class="btn btn-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+            Yeni Kullanıcı Ekle
+        </button>
 
-        <h2>Yeni Kullanıcı Ekle</h2>
-        <form class="form-group" (ngSubmit)="addUser()">
-            <input [(ngModel)]="newUser.id" name="id" placeholder="ID" disabled />
-            <input [(ngModel)]="newUser.name" name="name" placeholder="İsim" required />
-            <input [(ngModel)]="newUser.surname" name="surname" placeholder="Soyisim" required />
-            <input [(ngModel)]="newUser.email" name="email" placeholder="Email" required />
-            <input [(ngModel)]="newUser.password" name="passwordHash" placeholder="Şifre" required />
-            <select name="role" [(ngModel)]="newUser.role" name="role" placeholder="Rol" required>
-                <option value="User">User</option>
-                <option value="Admin">Admin</option>
-            </select><br><br>
-            <button type="submit" class="btn btn-primary" > Ekle </button>
-        </form>
+        <div class="collapse" id="collapseExample">
+            <div class="card card-body">
+                <h2>Yeni Kullanıcı Ekle</h2>
+                <form class="form-group" (ngSubmit)="addUser()">
+                    <!-- <input [(ngModel)]="newUser.id" name="id" placeholder="ID" disabled /> -->
+                    <input [(ngModel)]="newUser.name" name="name" placeholder="İsim" required />
+                    <input [(ngModel)]="newUser.surname" name="surname" placeholder="Soyisim" required />
+                    <input [(ngModel)]="newUser.email" name="email" placeholder="Email" required />
+                    <input [(ngModel)]="newUser.password" name="passwordHash" placeholder="Şifre" required />
+                    <select name="role" [(ngModel)]="newUser.role" name="role" placeholder="Rol" required>
+                        <option value="User">User</option>
+                        <option value="Admin">Admin</option>
+                    </select><br><br>
+                    <button type="submit" class="btn btn-primary" > Ekle </button>
+                </form>
+            </div>
+        </div>
+        
+        
 
-
-
-
+        
     </div>
     
 </div>
